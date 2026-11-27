@@ -1,0 +1,93 @@
+/* =========================================================
+   RESPONSIVE RULES (360px, 390px, 412px, Tablet, & Desktop)
+   ========================================================= */
+
+/* 1. Layar HP Kecil (<= 375px, mencakup Android 360px) */
+@media (max-width: 375px) {
+  .section {
+    padding: 58px 16px;
+  }
+
+  .envelope-card,
+  .greeting-card,
+  .cake-stage {
+    padding: 30px 18px;
+  }
+
+  .letter-paper {
+    padding: 46px 18px 34px;
+  }
+
+  .letter-header {
+    padding: 0 22px 12px;
+  }
+
+  .letter-salutation {
+    font-size: 1.18rem;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 0.88rem;
+  }
+
+  .polaroid-grid {
+    padding: 6px 12px;
+  }
+
+  .music-control {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: 9px 14px;
+  }
+}
+
+/* 2. Layar HP Standar & Besar (376px - 767px, mencakup 390px & 412px) */
+@media (min-width: 376px) and (max-width: 767px) {
+  .polaroid-grid {
+    padding: 8px 14px;
+  }
+}
+
+/* 3. Tablet (768px - 1023px) */
+@media (min-width: 768px) {
+  .section {
+    padding: 96px 32px;
+  }
+
+  .container {
+    max-width: 680px;
+  }
+
+  .polaroid-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 10px 4px;
+  }
+
+  .polaroid-caption {
+    font-size: 0.92rem;
+  }
+
+  .greeting-card,
+  .letter-paper {
+    padding: 52px 44px 44px;
+  }
+}
+
+/* 4. Desktop (>= 1024px) */
+@media (min-width: 1024px) {
+  #gallery .container {
+    max-width: 780px;
+  }
+
+  .polaroid-grid {
+    gap: 28px;
+  }
+}

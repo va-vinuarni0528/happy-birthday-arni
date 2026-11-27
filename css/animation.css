@@ -1,0 +1,371 @@
+/* =========================================================
+   ANIMATIONS & PERFORMANCE OPTIMIZATION (GPU-Friendly)
+   Menggunakan transform & opacity + dukungan prefers-reduced-motion
+   ========================================================= */
+
+/* 1. Amplop mengambang lembut */
+@keyframes envelopeFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+/* 2. Hati bermunculan saat amplop dibuka */
+@keyframes burstHeartUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), -140px, 0) scale(1.2);
+  }
+}
+
+/* 3. Kelopak bunga melayang lembut ke bawah */
+@keyframes floatPetal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift, 35px), 95vh, 0) rotate(260deg);
+  }
+}
+
+/* 4. Hati melayang lembut ke atas di bagian penutup */
+@keyframes floatHeartAmbient {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.75);
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--heart-drift, -24px), -75vh, 0) scale(1.1);
+  }
+}
+
+/* 5. Denyut lembut pada tombol utama (CTA) */
+@keyframes ctaSoftGlow {
+  0%, 100% {
+    box-shadow: 0 8px 20px rgba(185, 130, 124, 0.28);
+  }
+  50% {
+    box-shadow: 0 10px 26px rgba(185, 130, 124, 0.44), 0 0 0 6px rgba(232, 170, 185, 0.22);
+  }
+}
+
+/* 6. Denyut & equalizer tombol musik */
+@keyframes musicPulse {
+  0%, 100% {
+    box-shadow: 0 8px 22px rgba(185, 130, 124, 0.35), 0 0 0 0 rgba(232, 170, 185, 0.55);
+  }
+  50% {
+    box-shadow: 0 8px 22px rgba(185, 130, 124, 0.35), 0 0 0 10px rgba(232, 170, 185, 0);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* 7. Kemunculan paragraf surat */
+@keyframes softRevealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 8. Goyangan api lilin kue ulang tahun */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1) rotate(-2deg);
+    opacity: 0.96;
+  }
+  35% {
+    transform: translateX(-50%) scale(1.06, 0.94) rotate(2.5deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-50%) scale(0.95, 1.05) rotate(-1.5deg);
+    opacity: 0.92;
+  }
+}
+
+/* 9. Kepulan asap tipis saat lilin dipadamkan */
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) scale(0.5);
+  }
+  25% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + 10px), -34px, 0) scale(1.6);
+  }
+}
+
+/* 10. Confetti jatuh lembut */
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 20px), 105vh, 0) rotate(var(--rot-end, 360deg));
+  }
+}
+
+/* =========================================================
+   PENERAPAN KELAS ANIMASI
+   ========================================================= */
+
+/* Amplop */
+.envelope-visual {
+  animation: envelopeFloat 3.4s ease-in-out infinite;
+}
+
+.envelope-visual.is-opening {
+  animation: none;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.2s ease;
+}
+
+.envelope-visual.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-visual.is-opening .envelope-seal {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.envelope-visual.is-opening .envelope-letter-slip {
+  transform: translateY(-28px);
+}
+
+.burst-heart {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  color: var(--color-rose-gold);
+  font-size: 1.15rem;
+  pointer-events: none;
+  z-index: 10;
+  animation: burstHeartUp 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Partikel Kelopak Bunga & Hati Ambient */
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petal-particle {
+  position: absolute;
+  top: -24px;
+  width: 12px;
+  height: 16px;
+  background: linear-gradient(135deg, #F8D5DF 0%, #E8AAB9 100%);
+  border-radius: 75% 15% 75% 15%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: floatPetal var(--petal-dur, 11s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.heart-particle {
+  position: absolute;
+  bottom: -24px;
+  color: var(--color-primary);
+  font-size: 1rem;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: floatHeartAmbient var(--heart-dur, 10s) ease-in-out infinite;
+  animation-delay: var(--heart-delay, 0s);
+}
+
+/* Animasi Tombol Utama */
+.btn-pulse {
+  animation: ctaSoftGlow 2.8s ease-in-out infinite;
+}
+
+/* Tombol Musik */
+.music-control.is-playing {
+  animation: musicPulse 2.2s infinite ease-in-out;
+}
+
+.music-control.is-playing .eq-bar:nth-child(1) {
+  animation: eqBar 0.8s ease-in-out infinite;
+}
+
+.music-control.is-playing .eq-bar:nth-child(2) {
+  animation: eqBar 0.6s ease-in-out infinite 0.15s;
+}
+
+.music-control.is-playing .eq-bar:nth-child(3) {
+  animation: eqBar 0.9s ease-in-out infinite 0.3s;
+}
+
+/* Scroll Reveal & Soft Fade-In */
+.fade-in-element,
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-in-element.is-visible,
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.12s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.24s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.36s;
+}
+
+/* Surat Cinta */
+.letter-wrapper.is-open .letter-body p {
+  animation: softRevealUp 0.6s ease both;
+}
+
+.letter-wrapper.is-open .letter-body p:nth-child(1) { animation-delay: 0.10s; }
+.letter-wrapper.is-open .letter-body p:nth-child(2) { animation-delay: 0.18s; }
+.letter-wrapper.is-open .letter-body p:nth-child(3) { animation-delay: 0.26s; }
+.letter-wrapper.is-open .letter-body p:nth-child(4) { animation-delay: 0.34s; }
+.letter-wrapper.is-open .letter-body p:nth-child(5) { animation-delay: 0.40s; }
+.letter-wrapper.is-open .letter-body p:nth-child(n+6) { animation-delay: 0.45s; }
+
+/* Lilin Kue */
+.candle-flame {
+  animation: flameFlicker 1.15s ease-in-out infinite;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.candle-stick:nth-child(2) .candle-flame {
+  animation-delay: 0.25s;
+}
+
+.candle-stick:nth-child(3) .candle-flame {
+  animation-delay: 0.5s;
+}
+
+.birthday-cake.is-blown-out .candle-flame {
+  animation: none;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.1);
+}
+
+.birthday-cake.is-blown-out .candle-smoke {
+  animation: smokeRise 1.6s ease-out forwards;
+}
+
+.birthday-cake.is-blown-out .candle-stick:nth-child(2) .candle-smoke {
+  animation-delay: 0.1s;
+}
+
+.birthday-cake.is-blown-out .candle-stick:nth-child(3) .candle-smoke {
+  animation-delay: 0.2s;
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  border-radius: 2px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: confettiFall;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation-fill-mode: forwards;
+}
+
+/* =========================================================
+   AKSESIBILITAS: PREFERS-REDUCED-MOTION
+   Mematikan animasi terus-menerus jika perangkat menghemat gerak
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .envelope-visual,
+  .btn-pulse,
+  .music-control.is-playing,
+  .music-control.is-playing .eq-bar,
+  .candle-flame,
+  .petal-particle,
+  .heart-particle {
+    animation: none !important;
+  }
+
+  .ambient-layer {
+    display: none !important;
+  }
+
+  .fade-in-element,
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

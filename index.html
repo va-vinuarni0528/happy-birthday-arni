@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Birthday Surprise for Arni</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="locked-scroll">
+
+  <!-- FILE MUSIK LOKAL -->
+  <audio id="bg-music" src="assets/music/romantic.mp3" loop preload="auto"></audio>
+
+  <!-- TOMBOL KONTROL MUSIK (POJOK KANAN BAWAH) -->
+  <button type="button" id="music-toggle-btn" class="music-control" aria-label="Putar musik">
+    <svg id="music-icon-play" class="music-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+    <svg id="music-icon-pause" class="music-icon-svg" viewBox="0 0 24 24" style="display: none;" aria-hidden="true">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+    </svg>
+    <span id="music-label">Play</span>
+    <span class="music-eq" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </span>
+  </button>
+
+  <!-- 1. OPENING SCREEN (FULLSCREEN AMPLOP DIGITAL) -->
+  <section id="opening-screen" class="section opening-section">
+    <div id="opening-particles" class="ambient-layer" aria-hidden="true"></div>
+    <div class="container">
+      <div class="envelope-card">
+        <div id="envelope-visual" class="envelope-visual">
+          <div class="envelope-flap"></div>
+          <div class="envelope-letter-slip">For Arni</div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-seal">&#10084;</div>
+        </div>
+
+        <span class="section-label">A Little Surprise for You</span>
+        <h1 class="opening-heading">Hey Arni, I Have Something for You</h1>
+        <div class="script-accent opening-name">Arni</div>
+        <p class="section-subtitle">
+          Ketuk tombol di bawah ini untuk membuka hadiah kecil yang sudah disiapkan khusus untukmu.
+        </p>
+        <button type="button" id="open-gift-btn" class="btn-primary btn-pulse">Open Your Gift</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HERO SECTION -->
+  <section id="hero" class="section hero-section">
+    <div id="hero-particles" class="ambient-layer" aria-hidden="true"></div>
+    <div class="container">
+      <span class="hero-badge reveal-on-scroll">Chapter Twenty-One</span>
+      <h2 class="section-title reveal-on-scroll reveal-delay-1">Happy 21st Birthday</h2>
+      <div class="script-accent hero-name reveal-on-scroll reveal-delay-2">Arni</div>
+      <div class="divider-ornament reveal-on-scroll reveal-delay-2">&#10022;</div>
+      <p class="section-subtitle reveal-on-scroll reveal-delay-3">Today is all about you.</p>
+      <a href="#message" class="btn-outline reveal-on-scroll reveal-delay-3">Scroll to Discover &darr;</a>
+    </div>
+  </section>
+
+  <!-- 3. BIRTHDAY GREETING -->
+  <section id="message" class="section section-cream">
+    <div class="container">
+      <span class="section-label reveal-on-scroll">Special Wishes</span>
+      <h2 class="section-title reveal-on-scroll reveal-delay-1">Happy 21st Birthday, Arni!</h2>
+      <p class="section-subtitle reveal-on-scroll reveal-delay-2">
+        Today is your special day. I hope this new chapter brings you happiness, growth, and beautiful memories.
+      </p>
+
+      <div class="greeting-card fade-in-element">
+        <svg class="greeting-flower-top" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M24 10c3 5 3 9 0 14-3-5-3-9 0-14z" />
+          <path d="M24 38c3-5 3-9 0-14-3 5-3 9 0 14z" />
+          <path d="M10 24c5-3 9-3 14 0-5 3-9 3-14 0z" />
+          <path d="M38 24c-5-3-9-3-14 0 5 3 9 3 14 0z" />
+          <circle cx="24" cy="24" r="2.5" fill="currentColor" />
+        </svg>
+
+        <p class="greeting-quote">
+          &ldquo;Selamat menginjak usia ke-21, Arni. Semoga setiap langkah barumu dipenuhi ketenangan, kebahagiaan yang tulus, serta hal-hal baik yang selalu kamu impikan.&rdquo;
+        </p>
+        <div class="divider-ornament">&#10084;</div>
+        <p class="greeting-note">
+          Hari ini adalah tentang merayakan dirimu—segala kebaikanmu, senyummu, dan semua hal sederhana yang membuatmu begitu istimewa.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LOVE LETTER -->
+  <section id="letter" class="section section-ivory">
+    <div class="container">
+      <span class="section-label reveal-on-scroll">Written With Heart</span>
+      <h2 class="section-title reveal-on-scroll reveal-delay-1">A Letter From My Heart</h2>
+      <p class="section-subtitle reveal-on-scroll reveal-delay-2">
+        Ada beberapa hal yang ingin aku sampaikan dengan tenang di hari spesialmu ini.
+      </p>
+
+      <div class="letter-toggle-area reveal-on-scroll reveal-delay-2">
+        <button type="button" id="read-letter-btn" class="btn-primary" aria-expanded="false" aria-controls="letter-wrapper">
+          Read My Letter
+        </button>
+      </div>
+
+      <div id="letter-wrapper" class="letter-wrapper" aria-hidden="true">
+        <div class="letter-inner">
+          <article class="letter-paper">
+            <svg class="flower-corner flower-top-left" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 36C12 22 22 12 36 12" />
+              <path d="M16 24C12 20 12 15 16 12C20 15 20 20 16 24Z" />
+              <path d="M24 16C20 12 15 12 12 16C15 20 20 20 24 16Z" />
+              <circle cx="15" cy="15" r="2" fill="currentColor" />
+            </svg>
+
+            <svg class="flower-corner flower-bottom-right" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 36C12 22 22 12 36 12" />
+              <path d="M16 24C12 20 12 15 16 12C20 15 20 20 16 24Z" />
+              <path d="M24 16C20 12 15 12 12 16C15 20 20 20 24 16Z" />
+              <circle cx="15" cy="15" r="2" fill="currentColor" />
+            </svg>
+
+            <div class="letter-header">
+              <h3 class="letter-salutation">Happy 21st birthday, Arni! 🤍💐</h3>
+            </div>
+
+            <div class="letter-body">
+              <p>
+                Selamat ulang tahun yang ke-21, ya. Hari ini menjadi salah satu hari spesial karena seseorang yang berarti dalam hidupku bertambah usia. Semoga di umur yang baru ini, kamu selalu diberikan kesehatan, kebahagiaan, umur panjang, dan segala hal baik yang selama ini kamu harapkan bisa satu per satu terwujud.
+              </p>
+
+              <p>
+                Aku berharap di usia 21 tahun ini kamu bisa menjadi pribadi yang semakin dewasa, semakin kuat dalam menghadapi apa pun, dan semakin mengenal dirimu sendiri. Aku tahu perjalanan hidup tidak selalu berjalan sesuai dengan apa yang kita inginkan. Akan ada banyak hal yang mungkin membuatmu lelah, kecewa, bahkan membuatmu merasa ingin menyerah. Tapi aku harap kamu tidak pernah kehilangan semangat untuk terus melangkah. Jangan terlalu keras sama diri sendiri, ya. Kamu juga berhak beristirahat, menikmati proses, dan merasa bahagia tanpa harus selalu memikirkan banyak hal.
+              </p>
+
+              <p>
+                Terima kasih sudah hadir dalam hidupku dan menjadi bagian dari hari-hariku. Terima kasih untuk setiap cerita, waktu, perhatian, tawa, dan hal-hal sederhana yang sudah kita lalui bersama. Mungkin aku belum selalu menjadi pasangan yang sempurna, masih ada sikap atau perkataanku yang terkadang kurang tepat, dan mungkin ada beberapa hal yang belum bisa aku berikan sesuai dengan keinginanmu. Tapi aku selalu berharap bisa terus belajar menjadi seseorang yang lebih baik untukmu dan untuk hubungan kita.
+              </p>
+
+              <p>
+                Di hari ulang tahunmu ini, aku tidak ingin hanya mengucapkan selamat bertambah usia. Aku juga ingin mendoakan agar semua urusanmu dipermudah, langkahmu selalu diberikan arah yang baik, rezekimu dilancarkan, dan apa pun yang sedang kamu perjuangkan bisa mendapatkan hasil yang membahagiakan. Semoga kamu selalu dikelilingi orang-orang baik yang tulus menyayangimu, menghargaimu, dan mendukung setiap langkahmu.
+              </p>
+
+              <p>
+                Aku juga berharap kita bisa terus berjalan bersama, saling memahami, saling mengingatkan, dan saling mendukung dalam keadaan apa pun. Kalau suatu saat ada perbedaan pendapat atau masalah di antara kita, semoga kita bisa menyelesaikannya dengan kepala dingin, bukan dengan ego masing-masing. Aku ingin hubungan ini menjadi tempat yang nyaman untuk kita berdua, tempat di mana kita bisa menjadi diri sendiri tanpa harus merasa takut untuk bercerita.
+              </p>
+
+              <p>
+                Sekali lagi, selamat ulang tahun yang ke-21, Arni. Nikmati hari spesialmu, jangan lupa bahagia, dan jangan lupa bersyukur atas setiap hal baik yang sudah kamu miliki sampai hari ini. Semoga tahun ini membawa lebih banyak alasan untuk tersenyum, lebih banyak pengalaman berharga, dan lebih banyak kebahagiaan dalam hidupmu.
+              </p>
+
+              <p>
+                Tetap jadi Arni yang aku kenal, dengan segala kelebihan dan kekuranganmu. Semoga semua doa baik yang kamu simpan dalam hati bisa segera menemukan jalannya. Aku mungkin tidak bisa menjanjikan semuanya akan selalu mudah, tetapi aku berharap kita bisa terus berusaha dan tumbuh bersama.
+              </p>
+
+              <p>
+                Once again, happy birthday, Arni. I'm lucky to have you. 🤍💐
+              </p>
+            </div>
+
+            <div class="letter-signoff">
+              <span>Dengan penuh rasa sayang,</span>
+              <strong>Always Yours</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PHOTO GALLERY (POLAROID + LIGHTBOX) -->
+  <section id="gallery" class="section section-cream">
+    <div class="container">
+      <span class="section-label reveal-on-scroll">Captured Moments</span>
+      <h2 class="section-title reveal-on-scroll reveal-delay-1">Our Little Memories</h2>
+      <p class="section-subtitle reveal-on-scroll reveal-delay-2">Every little frame of you is worth keeping.</p>
+
+      <div class="polaroid-grid">
+        <figure class="polaroid-card fade-in-element" tabindex="0" role="button" data-file="arni-1.jpg" aria-label="Perbesar foto 1">
+          <div class="polaroid-frame">
+            <img src="assets/images/arni-1.jpg" alt="The sweetest view in every frame" class="polaroid-img" loading="lazy" />
+            <div class="polaroid-fallback">
+              <span class="fallback-icon">&#128247;</span>
+              <span class="fallback-title">Memory 01</span>
+              <span class="fallback-hint">Taruh foto di assets/images/arni-1.jpg</span>
+            </div>
+          </div>
+          <figcaption class="polaroid-caption">The sweetest view in every frame.</figcaption>
+        </figure>
+
+        <figure class="polaroid-card fade-in-element reveal-delay-1" tabindex="0" role="button" data-file="arni-2.jpg" aria-label="Perbesar foto 2">
+          <div class="polaroid-frame">
+            <img src="assets/images/arni-2.jpg" alt="Effortlessly captivating" class="polaroid-img" loading="lazy" />
+            <div class="polaroid-fallback">
+              <span class="fallback-icon">&#128247;</span>
+              <span class="fallback-title">Memory 02</span>
+              <span class="fallback-hint">Taruh foto di assets/images/arni-2.jpg</span>
+            </div>
+          </div>
+          <figcaption class="polaroid-caption">Effortlessly captivating.</figcaption>
+        </figure>
+
+        <figure class="polaroid-card fade-in-element reveal-delay-2" tabindex="0" role="button" data-file="arni-3.jpg" aria-label="Perbesar foto 3">
+          <div class="polaroid-frame">
+            <img src="assets/images/arni-3.jpg" alt="Forever my favorite person" class="polaroid-img" loading="lazy" />
+            <div class="polaroid-fallback">
+              <span class="fallback-icon">&#128247;</span>
+              <span class="fallback-title">Memory 03</span>
+              <span class="fallback-hint">Taruh foto di assets/images/arni-3.jpg</span>
+            </div>
+          </div>
+          <figcaption class="polaroid-caption">Forever my favorite person.</figcaption>
+        </figure>
+      </div>
+
+      <p class="gallery-tap-hint">Ketuk foto untuk melihat lebih besar</p>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE BIRTHDAY CAKE -->
+  <section id="cake" class="section section-ivory">
+    <div class="container">
+      <span class="section-label reveal-on-scroll">Make a Wish</span>
+      <h2 class="section-title reveal-on-scroll reveal-delay-1">Make a Wish, Arni!</h2>
+      <p class="section-subtitle reveal-on-scroll reveal-delay-2">Pejamkan mata sejenak, panjatkan harapan terbaikmu di usia ke-21.</p>
+
+      <div class="cake-stage fade-in-element">
+        <div id="birthday-cake" class="birthday-cake" role="img" aria-label="Kue ulang tahun dengan tiga lilin menyala">
+          <div class="candles-row">
+            <div class="candle-stick">
+              <span class="candle-flame"></span>
+              <span class="candle-smoke"></span>
+            </div>
+            <div class="candle-stick">
+              <span class="candle-flame"></span>
+              <span class="candle-smoke"></span>
+            </div>
+            <div class="candle-stick">
+              <span class="candle-flame"></span>
+              <span class="candle-smoke"></span>
+            </div>
+          </div>
+
+          <div class="cake-top-tier">
+            <div class="cake-frosting"></div>
+            <div class="cake-pearls">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="cake-bottom-tier">
+            <div class="cake-frosting"></div>
+            <div class="cake-ribbon"></div>
+          </div>
+
+          <div class="cake-plate"></div>
+        </div>
+
+        <div id="wish-message-box" class="wish-message-box" aria-hidden="true">
+          <p class="wish-message-text">May all your wishes come true. &#10024;</p>
+        </div>
+
+        <div class="cake-actions">
+          <button type="button" id="make-wish-btn" class="btn-primary btn-pulse">Make a Wish &#10024;</button>
+          <button type="button" id="celebrate-again-btn" class="btn-outline is-hidden">Celebrate Again &#128367;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FINAL SECTION -->
+  <section id="closing" class="section final-section">
+    <div id="closing-particles" class="ambient-layer" aria-hidden="true"></div>
+    <div class="container">
+      <span class="section-label reveal-on-scroll">Forever &amp; Always</span>
+      <h2 class="section-title reveal-on-scroll reveal-delay-1">Once Again, Happy Birthday Arni</h2>
+      <div class="divider-ornament reveal-on-scroll reveal-delay-2">&#10084;</div>
+      <p class="section-subtitle reveal-on-scroll reveal-delay-2">
+        Terima kasih sudah hadir dan menjadi bagian paling indah. Selamat merayakan usiamu yang ke-21.
+      </p>
+      <div class="script-accent signature reveal-on-scroll reveal-delay-3">With Love</div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL (UNTUK MEMPERBESAR FOTO) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-content">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Tutup foto">&times;</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <div id="lightbox-fallback-box" class="lightbox-fallback-box">
+        <span style="font-size: 2.2rem; margin-bottom: 10px;">&#128247;</span>
+        <strong style="font-family: var(--font-heading); font-size: 1.05rem;">Foto Belum Dimasukkan</strong>
+        <p style="font-size: 0.82rem; color: var(--color-text-secondary); margin-top: 6px;">
+          Salin file foto ke <code id="lightbox-fallback-file">assets/images/arni-1.jpg</code> agar foto tampil di sini.
+        </p>
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- JavaScript Files -->
+  <script src="js/music.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
